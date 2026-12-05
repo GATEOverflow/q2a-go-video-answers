@@ -19,6 +19,8 @@
     // Only one type (or no answers) — leave DOM untouched, no tabs needed
     if (!hasStandard || !hasVideo) return;
 
+    const initialType = answers[window.location.hash.slice(1)] === 'video' ? 'video' : 'standard';
+
     // === Build tab UI (both types present) ===
 
     const tabs = [
@@ -32,7 +34,7 @@
     tabs.forEach((tab, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'arsu_va_tab' + (i === 0 ? ' arsu_va_active' : '');
+        btn.className = 'arsu_va_tab' + (tab.type === initialType ? ' arsu_va_active' : '');
         btn.textContent = tab.label;
         btn.dataset.type = tab.type;
         btn.addEventListener('click', () => switchTab(tab.type));
@@ -48,7 +50,7 @@
 
     tabs.forEach((tab, i) => {
         const section = document.createElement('section');
-        section.className = 'arsu_va_tab-panel' + (i === 0 ? ' arsu_va_active' : '');
+        section.className = 'arsu_va_tab-panel' + (tab.type === initialType ? ' arsu_va_active' : '');
         section.id = 'arsu_va_' + tab.type + 'AnswersContainer';
 
         groups[tab.type].forEach(domId => {
